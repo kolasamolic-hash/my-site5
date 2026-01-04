@@ -1,0 +1,226 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+ background: #eaf4ff;
+
+}
+
+.burger {
+  font-size: 30px;
+  cursor: pointer;
+  padding: 10px 15px; /* небольшой отступ, чтобы было удобнее нажимать */
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 1001;
+  background: white; /* белый фон */
+  color: black;      /* черные три полоски */
+  border-radius: 0;  /* убрали скругления */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* лёгкая тень для объёма */
+  border: none;      /* убрали границу */
+}
+
+
+.side-menu {
+  position: fixed;
+  left: -220px;       /* скрыто слева по умолчанию */
+  top: 75px;          /* смещаем вниз от верхнего края */
+  width: 220px;
+  height: calc(100% - 50px); /* оставляем полную высоту, но с отступом сверху */
+  background: #333;   /* цвет меню */
+  padding-top: 20px;  /* отступ внутри меню */
+  transition: left 0.3s;
+  z-index: 1000;
+}
+
+
+
+.side-menu.open {
+  left: 0;
+}
+
+.side-menu a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 15px 20px;
+  font-size: 18px;
+}
+
+.side-menu a:hover {
+  background: #555;
+  color: white;
+}
+
+.content {
+  max-width: 900px;
+  margin: 100px auto 50px auto;
+  text-align: center;
+  padding: 40px 30px;
+
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+}
+
+
+.typewriter-text {
+  opacity: 0;
+  animation: fadeIn 1.5s ease forwards;
+}
+
+
+h1.typewriter-text {
+  animation-delay: 0.3s;
+}
+
+p.typewriter-text {
+  animation-delay: 0.8s;
+}
+
+button.typewriter-text {
+  animation-delay: 1.3s;
+}
+
+
+button:hover {
+  background: #555;
+}
+.main-title {
+  font-size: 60px;
+  margin-bottom: 10px;
+  white-space: nowrap; /* запрет переноса текста */
+}
+
+.subtitle {
+  font-size: 30px;
+  color: #333;
+  margin-top: 0;
+  white-space: nowrap; /* запрет переноса текста */
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: revealText 0.8s ease forwards;
+}
+
+.reveal.delay {
+  animation-delay: 0.4s;
+}
+
+@keyframes revealText {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.social-list {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.social-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  font-size: 20px;
+  color: #1565c0;
+  transition: 0.2s;
+}
+
+.social-item img {
+  width: 28px;
+  height: 28px;
+}
+
+.social-item:hover {
+  opacity: 0.75;
+}
+.social-list-row {
+  margin-top: 100px;
+  display: flex;
+  justify-content: center; /* выравнивание по центру */
+  gap: 30px;              /* расстояние между соцсетями */
+  flex-wrap: wrap;         /* перенос на маленьких экранах */
+}
+
+.social-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;               /* расстояние между иконкой и текстом */
+  text-decoration: none;
+  font-size: 18px;
+  color: #1565c0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.social-item img {
+  width: 28px;
+  height: 28px;
+}
+
+.social-item:hover {
+  background: rgba(21, 101, 192, 0.1);
+  color: #0d47a1;
+}
+/* --- Адаптивность для мобильных устройств --- */
+@media (max-width: 768px) {
+  .content {
+    flex-direction: column; /* блоки сверху вниз */
+    align-items: center;
+    gap: 30px; /* расстояние между блоками */
+    margin-top: 80px; /* отступ сверху */
+  }
+
+  .text-block {
+    text-align: center; /* текст по центру на мобильных */
+    max-width: 90%;     /* ширина блока под экран */
+  }
+
+  .photo-block img {
+    width: 80%;         /* фото масштабируется под экран */
+    max-width: 300px;   /* не больше 300px */
+  }
+
+  .social-list-row {
+    margin-top: 40px;
+    gap: 20px;          /* чуть меньше расстояние между соцсетями */
+    flex-wrap: wrap;    /* перенос строк при маленьком экране */
+  }
+
+  .social-item {
+    font-size: 16px;    /* чуть меньше текст */
+    padding: 6px 10px;
+  }
+
+  .burger {
+    top: 8px;
+    left: 8px;
+    font-size: 28px;
+    padding: 8px 12px;
+  }
+
+  .side-menu {
+    top: 60px;
+    width: 200px;
+  }
+
+  .side-menu a {
+    font-size: 16px;
+    padding: 12px 16px;
+  }
+}
